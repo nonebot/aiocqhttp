@@ -93,7 +93,7 @@ class ResultStore:
         if isinstance(result.get('echo'), dict) and \
                 isinstance(result['echo'].get('seq'), int):
             future = cls._futures.get(result['echo']['seq'])
-            if future:
+            if future and not future.done():
                 future.set_result(result)
 
     @classmethod
